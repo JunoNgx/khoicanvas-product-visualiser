@@ -28,6 +28,9 @@ defineProps<{
                     :checked="currValue === item.id"
                     @click="handleValueChange(item.id)"
                 />
+                <div class="Fieldset__Preview"
+                    :style="`background-color: ${item.hex};`"
+                />
                 <label
                     :for="`${idPrefix}-${item.id}`"
                 >{{ item.name }}</label>
@@ -47,6 +50,11 @@ defineProps<{
     }
 
     .Fieldset__RadioButton {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+        align-items: center;
+
         justify-self: start;
         cursor: pointer;
 
@@ -54,6 +62,12 @@ defineProps<{
         label {
             cursor: pointer;
         }
+    }
+
+    .Fieldset__Preview {
+        width: 1rem;
+        height: 1rem;
+        border: 1px dashed #777;
     }
 
     @media screen and (width < 480px) {
