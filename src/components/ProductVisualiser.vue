@@ -29,6 +29,7 @@ const handleButtonColourChange = (newId: number) => {
     <section class="Visualiser">
         <div class="Preview">
             <div class="Preview__MainBody">
+                <div class="Preview__Handle"/>
                 <div class="Preview__Flap"/>
                 <div class="Preview__Buttons">
                     <div class="Preview__Button"/>
@@ -152,6 +153,20 @@ const handleButtonColourChange = (newId: number) => {
     display: grid;
     place-items: center;
 
+    .Preview__Handle {
+        position: absolute;
+        top: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        aspect-ratio: 2/1;
+        border: 6px solid #8B4513;
+        border-bottom: none;
+        border-radius: 50px 50px 0 0;
+        margin: 0 auto;
+        /* z-index: -1; */
+    }
+
     .Preview__MainBody {
         width: 100%;
         max-height: 100%;
@@ -161,6 +176,7 @@ const handleButtonColourChange = (newId: number) => {
         object-fit: contain;
         aspect-ratio: 1/2;
         position: relative;
+        /* z-index: 1; */
     }
 
     .Preview__Flap {
