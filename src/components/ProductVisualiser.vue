@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import colours from '../data/colours';
+import colours from '@/data/colours';
+import Fieldset from '@/components/Fieldset.vue';
 
 const currMainBodyColourId = ref(3);
 const currFlapColourId = ref(4);
@@ -69,7 +70,35 @@ const handleButtonColourChange = (newId: number) => {
         </div>
 
         <div class="Config">
-            <fieldset class="Fieldset">
+            <Fieldset
+                title="Main body colour"
+                :values="colours"
+                :currValue="currMainBodyColourId"
+                :handleValueChange="handleMainBodyColourChange"
+                id-prefix="main-body-input-colour"
+            />
+            <Fieldset
+                title="Flap colour"
+                :values="colours"
+                :currValue="currFlapColourId"
+                :handleValueChange="handleFlapColourChange"
+                id-prefix="flap-input-colour"
+            />
+            <Fieldset
+                title="Buttons colour"
+                :values="colours"
+                :currValue="currButtonColourId"
+                :handleValueChange="handleButtonColourChange"
+                id-prefix="button-input-colour"
+            />
+            <Fieldset
+                title="Pouch colour"
+                :values="colours"
+                :currValue="currPouchColourId"
+                :handleValueChange="handlePouchColourChange"
+                id-prefix="pouch-input-colour"
+            />
+            <!-- <fieldset class="Fieldset">
                 <legend class="Fieldset__Legend">Main body colour</legend>
                 <div class="Fieldset__InputContainer">
                     <div class="Fieldset__RadioButton"
@@ -151,7 +180,7 @@ const handleButtonColourChange = (newId: number) => {
                         >{{ col.name }}</label>
                     </div>
                 </div>
-            </fieldset>
+            </fieldset> -->
         </div>
     </section>
 </template>
@@ -237,30 +266,6 @@ const handleButtonColourChange = (newId: number) => {
         border-top: 4px dashed #777;
         position: absolute;
         bottom: 0;
-    }
-}
-
-.Fieldset {
-    min-width: 300px;
-    color: #242424;
-
-    .Fieldset__InputContainer {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .Fieldset__RadioButton {
-        justify-self: start;
-        cursor: pointer;
-
-        input,
-        label {
-            cursor: pointer;
-        }
-    }
-
-    @media screen and (width < 480px) {
-        
     }
 }
 </style>
