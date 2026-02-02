@@ -211,6 +211,7 @@ const handleButtonColourChange = (newId: number) => {
         width:  100%;
         height: 20%;
         border-radius: 0.8rem 0.8rem 1rem 1rem;
+        border-bottom: 4px dashed #777;
     }
 
     .Preview__Buttons {
