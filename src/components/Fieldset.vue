@@ -44,9 +44,23 @@ defineProps<{
     min-width: 300px;
     color: black;
 
+    @media screen and (width < 450px) {
+        min-width: 200px;
+    }
+
     .Fieldset__InputContainer {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
+        gap: 0 1rem;
+
+        @media screen and (width < 1000px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media screen and (width < 450px) {
+            min-width: 200px;
+            grid-template-columns: repeat(1, 1fr);
+        }
     }
 
     .Fieldset__RadioButton {
@@ -62,16 +76,16 @@ defineProps<{
         label {
             cursor: pointer;
         }
+
+        label {
+            text-align: left;
+        }
     }
 
     .Fieldset__Preview {
         width: 1rem;
         height: 1rem;
         border: 1px dashed black;
-    }
-
-    @media screen and (width < 480px) {
-        
     }
 }
 </style>

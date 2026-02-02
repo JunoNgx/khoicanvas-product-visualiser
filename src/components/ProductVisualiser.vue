@@ -153,7 +153,7 @@ const handleButtonColourChange = (newId: number) => {
 
 <style scoped>
 .Visualiser {
-    max-width: 1024px;
+    max-width: 1200px;
     min-height: 50vh;
     background-color: #f7f0f0;
     border: 4px solid black;
@@ -163,22 +163,33 @@ const handleButtonColourChange = (newId: number) => {
 
     .Visualiser__Title {
         font-weight: normal;
+
+        @media screen and (width < 1000px) {
+            font-size: 2rem;
+        }
     }
 
     .Visualiser__Main {
+        width: 100%;
         display: flex;
         flex-direction: row;
+        justify-content: center;
+        align-items: center;
         gap: 1rem;
+
+        @media screen and (width < 1000px) {
+            flex-direction: column;
+            align-items: stretch;
+        }
     }
 }
 
 .Preview {
     box-sizing: border-box;
-    min-width: 400px;
-    min-height: 500px;
+    width: 500px;
+    height: 620px;
     border: 4px solid black;
     background-color: white;
-    /* align-self: center;  */
     padding: 7rem 5rem 5rem;
     display: grid;
     place-items: center;
@@ -198,8 +209,7 @@ const handleButtonColourChange = (newId: number) => {
     }
 
     .Preview__MainBody {
-        width: 100%;
-        max-height: 100%;
+        height: 100%;
         border: 4px solid #777;
         border-radius: 1rem;
         object-fit: contain;
@@ -239,10 +249,21 @@ const handleButtonColourChange = (newId: number) => {
         position: absolute;
         bottom: 0;
     }
+
+    @media screen and (width < 1000px) {
+        width: 100%;
+        height: 500px;
+        padding: 5rem 2rem 2rem;
+    }
+}
+
+.Config {
+    @media screen and (width < 1000px) {
+        width: 100%;
+    }
 }
 
 .Fieldset {
-    min-width: 300px;
     color: black;
 
     .Fieldset__InputContainer {
