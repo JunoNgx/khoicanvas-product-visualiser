@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ProductVisualiser from './components/ProductVisualiser.vue';
+import ProductVisualiser from '@/components/ProductVisualiser.vue';
 </script>
 
 <template>
