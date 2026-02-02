@@ -48,7 +48,15 @@ const handleButtonColourChange = (newId: number) => {
 
 <template>
     <section class="Visualiser">
-        <h1 class="Visualiser__Title">Khoicanvas product visualiser</h1>
+        <h1 class="Visualiser__Title">
+            <a href="https://www.instagram.com/khoicanvas"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Khoicanvas 
+            </a>
+            product visualiser
+        </h1>
         <div class="Visualiser__Main">
             <section class="Preview">
                 <div class="Preview__MainBody"
@@ -152,6 +160,10 @@ const handleButtonColourChange = (newId: number) => {
     box-shadow: 1rem 1rem black;
     padding: 1rem;
     color: #242424;
+
+    .Visualiser__Title {
+        font-weight: normal;
+    }
 
     .Visualiser__Main {
         display: flex;
