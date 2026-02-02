@@ -4,6 +4,7 @@ import colours from '../data/colours';
 
 const currMainBodyColourId = ref(3);
 const currFlapColourId = ref(4);
+const currPouchColourId = ref(6);
 const currButtonColourId = ref(7);
 
 const handleMainBodyColourChange = (newId: number) => {
@@ -12,6 +13,10 @@ const handleMainBodyColourChange = (newId: number) => {
 
 const handleFlapColourChange = (newId: number) => {
     currFlapColourId.value = newId;
+};
+
+const handlePouchColourChange = (newId: number) => {
+    currPouchColourId.value = newId;
 };
 
 const handleButtonColourChange = (newId: number) => {
@@ -23,7 +28,14 @@ const handleButtonColourChange = (newId: number) => {
 <template>
     <section class="Visualiser">
         <div class="Preview">
-
+            <div class="Preview__MainBody">
+                <div class="Preview__Flap"/>
+                <div class="Preview__Buttons">
+                    <div class="Preview__Button"/>
+                    <div class="Preview__Button"/>
+                </div>
+                <div class="Preview__Pouch"/>
+            </div>
         </div>
 
         <div class="Config">
@@ -89,6 +101,27 @@ const handleButtonColourChange = (newId: number) => {
                     </div>
                 </div>
             </fieldset>
+
+            <fieldset class="Fieldset">
+                <legend class="Fieldset__Legend">Pouch colour</legend>
+                <div class="Fieldset__InputContainer">
+                    <div class="Fieldset__RadioButton"
+                        v-for="col of colours"
+                    >
+                        <input
+                            :key="col.id"
+                            :id="`pouch-input-colour-${col.id}`"
+                            type="radio"
+                            value="col.hex"
+                            :checked="currFlapColourId === col.id"
+                            @click="handlePouchColourChange(col.id)"
+                        />
+                        <label
+                            :for="`pouch-input-colour-${col.id}`"
+                        >{{ col.name }}</label>
+                    </div>
+                </div>
+            </fieldset>
         </div>
     </section>
 </template>
@@ -109,11 +142,59 @@ const handleButtonColourChange = (newId: number) => {
 }
 
 .Preview {
+    box-sizing: border-box;
     min-width: 400px;
-    min-height: 50vh;
+    min-height: 500px;
     border: 4px solid black;
     background-color: white;
-    align-self: center;
+    /* align-self: center;  */
+    padding: 6rem;
+    display: grid;
+    place-items: center;
+
+    .Preview__MainBody {
+        width: 100%;
+        max-height: 100%;
+        border: 4px dashed #777;
+        border-radius: 1rem;
+        background-color: aqua;
+        object-fit: contain;
+        aspect-ratio: 1/2;
+        position: relative;
+    }
+
+    .Preview__Flap {
+        width:  100%;
+        height: 20%;
+        background-color: yellow;
+        border-radius: 1rem;
+    }
+
+    .Preview__Buttons {
+        width: 100%;
+        height: 12%;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    .Preview__Button {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 2rem;
+        background-color: greenyellow;
+    }
+
+    .Preview__Pouch {
+        width: 100%;
+        height: 60%;
+        border-bottom-left-radius: 1rem;
+        border-bottom-right-radius: 1rem;
+        border-top: 4px dashed #777;
+        background-color: orange;
+        position: absolute;
+        bottom: 0;
+    }
 }
 
 .Fieldset {
