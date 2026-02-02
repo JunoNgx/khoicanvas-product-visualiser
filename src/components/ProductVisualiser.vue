@@ -48,94 +48,97 @@ const handleButtonColourChange = (newId: number) => {
 
 <template>
     <section class="Visualiser">
-        <div class="Preview">
-            <div class="Preview__MainBody"
-                :style="`
-                    background-color: ${currMainBodyColour};
-                    aspect-ratio: ${currWidth}/${currHeight};
-                `"
-            >
-                <div class="Preview__Handle"
-                    :style="`border-color: ${currMainBodyColour};`"
-                />
-                <div class="Preview__Flap"
-                    :style="`background-color: ${currFlapColour};`"
-                />
-                <div class="Preview__Buttons">
-                    <div class="Preview__Button"
-                        :style="`background-color: ${currButtonColour};`"
+        <h1 class="Visualiser__Title">Khoicanvas product visualiser</h1>
+        <div class="Visualiser__Main">
+            <section class="Preview">
+                <div class="Preview__MainBody"
+                    :style="`
+                        background-color: ${currMainBodyColour};
+                        aspect-ratio: ${currWidth}/${currHeight};
+                    `"
+                >
+                    <div class="Preview__Handle"
+                        :style="`border-color: ${currMainBodyColour};`"
                     />
-                    <div class="Preview__Button"
-                        :style="`background-color: ${currButtonColour};`"
+                    <div class="Preview__Flap"
+                        :style="`background-color: ${currFlapColour};`"
                     />
-                </div>
-                <div class="Preview__Pouch"
-                    :style="`background-color: ${currPouchColour};`"
-                />
-            </div>
-        </div>
-
-        <div class="Config">
-            <Fieldset
-                title="Main body colour"
-                :values="colours"
-                :currValue="currMainBodyColourId"
-                :handleValueChange="handleMainBodyColourChange"
-                id-prefix="main-body-input-colour"
-            />
-            <Fieldset
-                title="Flap colour"
-                :values="colours"
-                :currValue="currFlapColourId"
-                :handleValueChange="handleFlapColourChange"
-                id-prefix="flap-input-colour"
-            />
-            <Fieldset
-                title="Buttons colour"
-                :values="colours"
-                :currValue="currButtonColourId"
-                :handleValueChange="handleButtonColourChange"
-                id-prefix="button-input-colour"
-            />
-            <Fieldset
-                title="Pouch colour"
-                :values="colours"
-                :currValue="currPouchColourId"
-                :handleValueChange="handlePouchColourChange"
-                id-prefix="pouch-input-colour"
-            />
-
-            <fieldset class="Fieldset">
-                <legend class="Fieldset__Legend">Size in mm</legend>
-
-                <div class="Fieldset__InputContainer">
-                    <div class="Fieldset__NumberInput">
-                        <label
-                            for="size-width-input"
-                        >Width</label>
-                        <input
-                            id="size-width-input"
-                            type="number"
-                            min="100"
-                            max="500"
-                            v-model.number="currWidth"
+                    <div class="Preview__Buttons">
+                        <div class="Preview__Button"
+                            :style="`background-color: ${currButtonColour};`"
+                        />
+                        <div class="Preview__Button"
+                            :style="`background-color: ${currButtonColour};`"
                         />
                     </div>
-
-                    <div class="Fieldset__NumberInput">
-                        <label
-                            for="size-height-input"
-                        >Height</label>
-                        <input
-                            id="size-width-input"
-                            type="number"
-                            min="100"
-                            max="500"
-                            v-model.number="currHeight"
-                        />
-                    </div>
+                    <div class="Preview__Pouch"
+                        :style="`background-color: ${currPouchColour};`"
+                    />
                 </div>
-            </fieldset>
+            </section>
+
+            <section class="Config">
+                <Fieldset
+                    title="Main body colour"
+                    :values="colours"
+                    :currValue="currMainBodyColourId"
+                    :handleValueChange="handleMainBodyColourChange"
+                    id-prefix="main-body-input-colour"
+                />
+                <Fieldset
+                    title="Flap colour"
+                    :values="colours"
+                    :currValue="currFlapColourId"
+                    :handleValueChange="handleFlapColourChange"
+                    id-prefix="flap-input-colour"
+                />
+                <Fieldset
+                    title="Buttons colour"
+                    :values="colours"
+                    :currValue="currButtonColourId"
+                    :handleValueChange="handleButtonColourChange"
+                    id-prefix="button-input-colour"
+                />
+                <Fieldset
+                    title="Pouch colour"
+                    :values="colours"
+                    :currValue="currPouchColourId"
+                    :handleValueChange="handlePouchColourChange"
+                    id-prefix="pouch-input-colour"
+                />
+
+                <fieldset class="Fieldset">
+                    <legend class="Fieldset__Legend">Size in mm</legend>
+
+                    <div class="Fieldset__InputContainer">
+                        <div class="Fieldset__NumberInput">
+                            <label
+                                for="size-width-input"
+                            >Width</label>
+                            <input
+                                id="size-width-input"
+                                type="number"
+                                min="100"
+                                max="500"
+                                v-model.number="currWidth"
+                            />
+                        </div>
+
+                        <div class="Fieldset__NumberInput">
+                            <label
+                                for="size-height-input"
+                            >Height</label>
+                            <input
+                                id="size-width-input"
+                                type="number"
+                                min="100"
+                                max="500"
+                                v-model.number="currHeight"
+                            />
+                        </div>
+                    </div>
+                </fieldset>
+            </section>
         </div>
     </section>
 </template>
@@ -150,9 +153,11 @@ const handleButtonColourChange = (newId: number) => {
     padding: 1rem;
     color: #242424;
 
-    display: flex;
-    flex-direction: row;
-    gap: 1rem;
+    .Visualiser__Main {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+    }
 }
 
 .Preview {
@@ -226,7 +231,7 @@ const handleButtonColourChange = (newId: number) => {
 
 .Fieldset {
     min-width: 300px;
-    color: #242424;
+    color: black;
 
     .Fieldset__InputContainer {
         display: grid;

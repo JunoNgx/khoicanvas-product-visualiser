@@ -42,7 +42,7 @@ defineProps<{
 <style lang="css" scoped>
 .Fieldset {
     min-width: 300px;
-    color: #242424;
+    color: black;
 
     .Fieldset__InputContainer {
         display: grid;
@@ -67,7 +67,7 @@ defineProps<{
     .Fieldset__Preview {
         width: 1rem;
         height: 1rem;
-        border: 1px dashed #777;
+        border: 1px dashed black;
     }
 
     @media screen and (width < 480px) {
