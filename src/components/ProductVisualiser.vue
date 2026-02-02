@@ -114,7 +114,7 @@ const handleButtonColourChange = (newId: number) => {
                             :id="`pouch-input-colour-${col.id}`"
                             type="radio"
                             value="col.hex"
-                            :checked="currFlapColourId === col.id"
+                            :checked="currPouchColourId === col.id"
                             @click="handlePouchColourChange(col.id)"
                         />
                         <label
