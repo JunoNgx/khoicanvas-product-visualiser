@@ -1,5 +1,23 @@
-# Vue 3 + TypeScript + Vite
+# Khoicanvas Product Visualiser
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+## Overview
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+A proof of concept application to help potential customers envision their custom keyboard sleeve for [Khoicanvas](https://www.instagram.com/khoicanvas/), a shop known for custom canvas bags and related product.
+
+## Features
+
+Potential customers can current set the main body, flap, pouch, and buttons.
+
+## Potential improvements
+
+- Better contain the product within the container, regardless of viewport sizes.
+- Export data to PNG image to facilitate potential order.
+- Localisation/multi-language.
+- Import and export data to JSON files.
+- Auto-contrast border to maximise visibility.
+
+## Tech stack
+
+Project is made with Vue 3, Vite, and TypeScript.
+
+To run locally, execute `yarn && yarn dev`
