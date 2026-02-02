@@ -1,11 +1,28 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import colours from '../data/colours';
 
 const currMainBodyColourId = ref(3);
 const currFlapColourId = ref(4);
 const currPouchColourId = ref(6);
 const currButtonColourId = ref(7);
+
+const currMainBodyColour = computed(() => {
+    const col = colours.find(col => col.id === currMainBodyColourId.value);
+    return col?.hex;
+});
+const currFlapColour = computed(() => {
+    const col = colours.find(col => col.id === currFlapColourId.value);
+    return col?.hex;
+});
+const currPouchColour = computed(() => {
+    const col = colours.find(col => col.id === currPouchColourId.value);
+    return col?.hex;
+});
+const currButtonColour = computed(() => {
+    const col = colours.find(col => col.id === currButtonColourId.value);
+    return col?.hex;
+});
 
 const handleMainBodyColourChange = (newId: number) => {
     currMainBodyColourId.value = newId;
@@ -28,14 +45,26 @@ const handleButtonColourChange = (newId: number) => {
 <template>
     <section class="Visualiser">
         <div class="Preview">
-            <div class="Preview__MainBody">
-                <div class="Preview__Handle"/>
-                <div class="Preview__Flap"/>
+            <div class="Preview__MainBody"
+                :style="`background-color: ${currMainBodyColour};`"
+            >
+                <div class="Preview__Handle"
+                    :style="`border-color: ${currMainBodyColour};`"
+                />
+                <div class="Preview__Flap"
+                    :style="`background-color: ${currFlapColour};`"
+                />
                 <div class="Preview__Buttons">
-                    <div class="Preview__Button"/>
-                    <div class="Preview__Button"/>
+                    <div class="Preview__Button"
+                        :style="`background-color: ${currButtonColour};`"
+                    />
+                    <div class="Preview__Button"
+                        :style="`background-color: ${currButtonColour};`"
+                    />
                 </div>
-                <div class="Preview__Pouch"/>
+                <div class="Preview__Pouch"
+                    :style="`background-color: ${currPouchColour};`"
+                />
             </div>
         </div>
 
@@ -170,9 +199,8 @@ const handleButtonColourChange = (newId: number) => {
     .Preview__MainBody {
         width: 100%;
         max-height: 100%;
-        border: 4px dashed #777;
+        border: 4px solid #777;
         border-radius: 1rem;
-        background-color: aqua;
         object-fit: contain;
         aspect-ratio: 1/2;
         position: relative;
@@ -182,8 +210,7 @@ const handleButtonColourChange = (newId: number) => {
     .Preview__Flap {
         width:  100%;
         height: 20%;
-        background-color: yellow;
-        border-radius: 1rem;
+        border-radius: 0.8rem 0.8rem 1rem 1rem;
     }
 
     .Preview__Buttons {
@@ -198,7 +225,7 @@ const handleButtonColourChange = (newId: number) => {
         width: 2rem;
         height: 2rem;
         border-radius: 2rem;
-        background-color: greenyellow;
+        border: 2px dashed #777;
     }
 
     .Preview__Pouch {
@@ -207,7 +234,6 @@ const handleButtonColourChange = (newId: number) => {
         border-bottom-left-radius: 1rem;
         border-bottom-right-radius: 1rem;
         border-top: 4px dashed #777;
-        background-color: orange;
         position: absolute;
         bottom: 0;
     }
