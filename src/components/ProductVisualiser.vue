@@ -1,4 +1,5 @@
 <script setup lang="ts">
+
 import { computed, ref } from 'vue';
 import colours from '@/data/colours';
 import Fieldset from '@/components/Fieldset.vue';
@@ -7,6 +8,8 @@ const currMainBodyColourId = ref(3);
 const currFlapColourId = ref(4);
 const currPouchColourId = ref(6);
 const currButtonColourId = ref(7);
+const currWidth = ref(120);
+const currHeight = ref(240);
 
 const currMainBodyColour = computed(() => {
     const col = colours.find(col => col.id === currMainBodyColourId.value);
@@ -47,7 +50,10 @@ const handleButtonColourChange = (newId: number) => {
     <section class="Visualiser">
         <div class="Preview">
             <div class="Preview__MainBody"
-                :style="`background-color: ${currMainBodyColour};`"
+                :style="`
+                    background-color: ${currMainBodyColour};
+                    aspect-ratio: ${currWidth}/${currHeight};
+                `"
             >
                 <div class="Preview__Handle"
                     :style="`border-color: ${currMainBodyColour};`"
@@ -98,89 +104,38 @@ const handleButtonColourChange = (newId: number) => {
                 :handleValueChange="handlePouchColourChange"
                 id-prefix="pouch-input-colour"
             />
-            <!-- <fieldset class="Fieldset">
-                <legend class="Fieldset__Legend">Main body colour</legend>
+
+            <fieldset class="Fieldset">
+                <legend class="Fieldset__Legend">Size in mm</legend>
+
                 <div class="Fieldset__InputContainer">
-                    <div class="Fieldset__RadioButton"
-                        v-for="col of colours"
-                    >
-                        <input
-                            :key="col.id"
-                            :id="`main-body-input-colour-${col.id}`"
-                            type="radio"
-                            value="col.hex"
-                            :checked="currMainBodyColourId === col.id"
-                            @click="handleMainBodyColourChange(col.id)"
-                        />
+                    <div class="Fieldset__NumberInput">
                         <label
-                            :for="`main-body-input-colour-${col.id}`"
-                        >{{ col.name }}</label>
+                            for="size-width-input"
+                        >Width</label>
+                        <input
+                            id="size-width-input"
+                            type="number"
+                            min="100"
+                            max="500"
+                            v-model.number="currWidth"
+                        />
+                    </div>
+
+                    <div class="Fieldset__NumberInput">
+                        <label
+                            for="size-height-input"
+                        >Height</label>
+                        <input
+                            id="size-width-input"
+                            type="number"
+                            min="100"
+                            max="500"
+                            v-model.number="currHeight"
+                        />
                     </div>
                 </div>
             </fieldset>
-
-            <fieldset class="Fieldset">
-                <legend class="Fieldset__Legend">Flap colour</legend>
-                <div class="Fieldset__InputContainer">
-                    <div class="Fieldset__RadioButton"
-                        v-for="col of colours"
-                    >
-                        <input
-                            :key="col.id"
-                            :id="`flap-input-colour-${col.id}`"
-                            type="radio"
-                            value="col.hex"
-                            :checked="currFlapColourId === col.id"
-                            @click="handleFlapColourChange(col.id)"
-                        />
-                        <label
-                            :for="`flap-input-colour-${col.id}`"
-                        >{{ col.name }}</label>
-                    </div>
-                </div>
-            </fieldset>
-
-            <fieldset class="Fieldset">
-                <legend class="Fieldset__Legend">Button colour</legend>
-                <div class="Fieldset__InputContainer">
-                    <div class="Fieldset__RadioButton"
-                        v-for="col of colours"
-                    >
-                        <input
-                            :key="col.id"
-                            :id="`button-input-colour-${col.id}`"
-                            type="radio"
-                            value="col.hex"
-                            :checked="currButtonColourId === col.id"
-                            @click="handleButtonColourChange(col.id)"
-                        />
-                        <label
-                            :for="`button-input-colour-${col.id}`"
-                        >{{ col.name }}</label>
-                    </div>
-                </div>
-            </fieldset>
-
-            <fieldset class="Fieldset">
-                <legend class="Fieldset__Legend">Pouch colour</legend>
-                <div class="Fieldset__InputContainer">
-                    <div class="Fieldset__RadioButton"
-                        v-for="col of colours"
-                    >
-                        <input
-                            :key="col.id"
-                            :id="`pouch-input-colour-${col.id}`"
-                            type="radio"
-                            value="col.hex"
-                            :checked="currPouchColourId === col.id"
-                            @click="handlePouchColourChange(col.id)"
-                        />
-                        <label
-                            :for="`pouch-input-colour-${col.id}`"
-                        >{{ col.name }}</label>
-                    </div>
-                </div>
-            </fieldset> -->
         </div>
     </section>
 </template>
@@ -207,7 +162,7 @@ const handleButtonColourChange = (newId: number) => {
     border: 4px solid black;
     background-color: white;
     /* align-self: center;  */
-    padding: 6rem;
+    padding: 7rem 5rem 5rem;
     display: grid;
     place-items: center;
 
@@ -266,6 +221,27 @@ const handleButtonColourChange = (newId: number) => {
         border-top: 4px dashed #777;
         position: absolute;
         bottom: 0;
+    }
+}
+
+.Fieldset {
+    min-width: 300px;
+    color: #242424;
+
+    .Fieldset__InputContainer {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .Fieldset__NumberInput {
+        justify-self: start;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        input {
+            font-size: 1rem;
+        }
     }
 }
 </style>
